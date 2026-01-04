@@ -126,43 +126,80 @@ const submit = async () => {
                 </form>
             </div>
 
-            <!-- Users Table -->
+            <!-- User Table -->
+            <!-- User Table - Fully Responsive -->
             <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-                <table class="w-full">
-                    <thead class="bg-gray-100">
-                        <tr>
-                            <th class="p-6 text-left font-bold">ID</th>
-                            <th class="p-6 text-left font-bold">Name</th>
-                            <th class="p-6 text-left font-bold">Email</th>
-                            <th class="p-6 text-left font-bold">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr
-                            v-for="user in authStore.users"
-                            :key="user.id"
-                            class="border-t hover:bg-gray-50 transition">
-                            <td class="p-6">{{ user.id }}</td>
-                            <td class="p-6">{{ user.name }}</td>
-                            <td class="p-6">{{ user.email }}</td>
-                            <td class="p-6">
-                                <button
-                                    @click="editUser(user)"
-                                    class="bg-yellow-500 text-white px-5 py-2 rounded-lg mr-3 hover:bg-yellow-600 transition">
-                                    Edit
-                                </button>
-                                <button
-                                    @click="authStore.deleteUser(user.id)"
-                                    class="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700 transition">
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <!-- Mobile-friendly scrolling wrapper -->
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-full table-auto">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th
+                                    class="px-4 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider sm:px-6 sm:text-sm">
+                                    ID
+                                </th>
+                                <th
+                                    class="px-4 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider sm:px-6 sm:text-sm">
+                                    Name
+                                </th>
+                                <th
+                                    class="px-4 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider sm:px-6 sm:text-sm">
+                                    Email
+                                </th>
+                                <th
+                                    class="px-4 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider sm:px-6 sm:text-sm">
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr
+                                v-for="user in authStore.users"
+                                :key="user.id"
+                                class="hover:bg-gray-50 transition duration-200">
+                                <!-- ID -->
+                                <td
+                                    class="px-4 py-4 text-sm text-gray-900 whitespace-nowrap sm:px-6">
+                                    {{ user.id }}
+                                </td>
+                                <!-- Name -->
+                                <td
+                                    class="px-4 py-4 text-sm text-gray-900 whitespace-nowrap sm:px-6">
+                                    {{ user.name }}
+                                </td>
+                                <!-- Email -->
+                                <td
+                                    class="px-4 py-4 text-sm text-gray-700 break-all sm:px-6 sm:break-normal">
+                                    {{ user.email }}
+                                </td>
+                                <!-- Actions -->
+                                <td
+                                    class="px-4 py-4 text-sm font-medium sm:px-6">
+                                    <div
+                                        class="flex flex-col gap-2 sm:flex-row">
+                                        <button
+                                            @click="editUser(user)"
+                                            class="w-full sm:w-auto bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition text-center">
+                                            Edit
+                                        </button>
+                                        <button
+                                            @click="
+                                                authStore.deleteUser(user.id)
+                                            "
+                                            class="w-full sm:w-auto bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition text-center">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
                 <p
                     v-if="!loading && authStore.users.length === 0"
-                    class="p-10 text-center text-gray-500">
+                    class="p-8 sm:p-10 text-center text-gray-500 text-sm sm:text-base">
                     No users found. Create one above!
                 </p>
             </div>
